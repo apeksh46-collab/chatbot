@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Counter App</title>
+  </head>
+
+  <body>
+
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+
+      function App() {
+
+        // Create state with initial value 0
+        const [count, setCount] = React.useState(0);
+
+        // Handle button click
+        function handleClick() {
+
+          console.log('Clicked');
+
+          // Increase count by 1
+          setCount((previousCount) => { return previousCount + 1});
+
+        }
+        function resetScore(){
+            setCount(0);
+        }
+
+        return (
+            <>
+          <button onClick={handleClick}>
+            Clicked {count} times
+          </button>
+          <button onClick={handleClick}>
+            Clicked {count} times
+          </button>
+          <buttton onClick={resetScore}>Reset</buttton>
+          </>
+        );
+
+      }
+
+      const container = document.querySelector('.js-container');
+
+      ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+
+  </body>
+</html>
